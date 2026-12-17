@@ -1,0 +1,1 @@
+{"actorOutputSchemaVersion":1,"description":"One dataset row per delivered ad.","properties":{"dataset":{"description":"Dataset containing all delivered ad rows","template":"{{links.apiDefaultDatasetUrl}}/items","title":"Ads","type":"string"}},"title":"Output of Google Ads Transparency Monitor — Only New Ads, With Ad Text (OCR)"}

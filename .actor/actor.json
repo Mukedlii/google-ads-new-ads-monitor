@@ -1,0 +1,50 @@
+{
+ "actorSpecification": 1,
+ "categories": [
+  "BUSINESS",
+  "AUTOMATION",
+  "DEVELOPER_TOOLS"
+ ],
+ "defaultRunOptions": {
+  "memoryMbytes": 1024
+ },
+ "description": "Watch competitors in Google's Ads Transparency Center and get only the ads that are new since your last run \u2014 with the actual ad text: recovered from the creative itself, and by confidence-gated OCR when the ad exists only as an image. No login, datacenter proxies only.",
+ "dockerfile": "../Dockerfile",
+ "inputSchema": "./input_schema.json",
+ "meta": {
+  "description": "Pay-per-event: $0.0015 per delivered ad (event 'ad') + $0.003 per ad whose text was recovered by OCR (event 'ocr-text') + $0.005 per advertiser x region feed successfully read (event 'advertiser-check'). Already-seen ads and unreadable feeds are not charged."
+ },
+ "name": "google-ads-new-ads-monitor",
+ "outputSchema": "./output_schema.json",
+ "pricingInfos": [
+  {
+   "pricingModel": "PAY_PER_EVENT",
+   "pricingPerEvent": {
+    "actorChargeEvents": {
+     "ad": {
+      "eventDescription": "One ad written to the dataset. Ads filtered out by the only-new (delta) mode are not charged.",
+      "eventPriceUsd": 0.0015,
+      "eventTitle": "Ad delivered",
+      "isPrimaryEvent": true
+     },
+     "advertiser-check": {
+      "eventDescription": "One advertiser x region feed successfully read in this run. Charged even when nothing is new, so scheduled monitoring runs still work. Feeds that cannot be read are never charged.",
+      "eventPriceUsd": 0.005,
+      "eventTitle": "Advertiser feed checked"
+     },
+     "ocr-text": {
+      "eventDescription": "One image ad whose text was recovered by OCR at 80%+ mean word confidence. OCR results below the confidence gate are delivered without text and are not charged this event.",
+      "eventPriceUsd": 0.003,
+      "eventTitle": "Ad text recovered by OCR"
+     }
+    }
+   }
+  }
+ ],
+ "readme": "../README.md",
+ "storages": {
+  "dataset": "./dataset_schema.json"
+ },
+ "title": "Google Ads Monitor \u2014 Only New Ads, With Ad Text (OCR)",
+ "version": "1.0"
+}
